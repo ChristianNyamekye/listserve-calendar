@@ -1,0 +1,465 @@
+.date-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  gap: 16px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.date-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.date-bar-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-bar-arrow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #0a1610;
+  transition: opacity 0.2s;
+}
+
+.date-bar-arrow-btn:hover {
+  opacity: 0.7;
+}
+
+.date-bar-arrow-btn svg {
+  width: 100%;
+  height: 100%;
+}
+
+.date-bar-today-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #0a1610;
+  transition: background-color 0.2s;
+}
+
+.date-bar-today-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.date-bar-date-range {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #0a1610;
+  transition: background-color 0.2s;
+}
+
+.date-bar-date-range:hover {
+  color: #374151;
+}
+
+/* Center legend: Published / Not published (reference-style event type legend) */
+.date-bar-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #4b5563;
+}
+
+.date-bar-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.date-bar-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.date-bar-legend-dot-published {
+  background-color: #166534;
+}
+
+.date-bar-legend-dot-unpublished {
+  background-color: #d4e9c4;
+}
+
+.date-bar-legend-dot-confirmed-nudges {
+  background-color: #c4b5fd;
+}
+
+.date-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.date-bar-view-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.date-bar-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #6b7280;
+  transition: background-color 0.2s, color 0.2s;
+  min-width: 56px;
+}
+
+.date-bar-view-btn:hover {
+  color: #0a1610;
+}
+
+.date-bar-view-btn.active {
+  background: #ffffff;
+  color: #0a1610;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.date-bar-view-btn.active:hover {
+  background: #ffffff;
+  color: #0a1610;
+}
+
+/* Responsive: compact legend on medium/small screens instead of hiding */
+@media (max-width: 1024px) {
+  .date-bar-legend {
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .date-bar-legend {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .date-bar-legend-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .date-bar-legend-dot-pending-nudge {
+    border-width: 1px;
+  }
+}
+
+@media (max-width: 600px) {
+  .date-bar-legend {
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .date-bar-legend-item span:last-child {
+    white-space: nowrap;
+  }
+}
+
+/* Responsive styles for smaller screens */
+@media (max-width: 1200px) {
+  .date-bar {
+    padding: 10px 24px;
+  }
+
+  .date-bar-left {
+    gap: 16px;
+  }
+
+  .date-bar-today-btn,
+  .date-bar-date-range,
+  .date-bar-view-btn {
+    font-size: 15px;
+    padding: 6px 9px;
+  }
+
+  .date-bar-view-btn {
+    min-width: 60px;
+  }
+
+  .date-bar-arrow-btn {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .date-bar {
+    padding: 10px 20px;
+    gap: 12px;
+  }
+
+  .date-bar-left {
+    gap: 12px;
+  }
+
+  .date-bar-today-btn,
+  .date-bar-date-range,
+  .date-bar-view-btn {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+
+  .date-bar-view-btn {
+    min-width: 55px;
+  }
+
+  .date-bar-arrow-btn {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .date-bar {
+    padding: 8px 16px;
+    gap: 8px;
+  }
+
+  .date-bar-left {
+    gap: 10px;
+  }
+
+  .date-bar-today-btn,
+  .date-bar-date-range,
+  .date-bar-view-btn {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+
+  .date-bar-view-btn {
+    min-width: 50px;
+  }
+
+  .date-bar-arrow-btn {
+    width: 14px;
+    height: 14px;
+  }
+
+  .date-bar-navigation {
+    gap: 8px;
+  }
+
+  .date-bar-status-mobile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-family: 'Poppins', sans-serif;
+    color: #4b5563;
+    margin-left: 8px;
+  }
+
+  .date-bar-status-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .date-bar-status-mobile .filters-status-text {
+    font-size: 11px;
+    font-weight: 400;
+    color: #4b5563;
+    line-height: 1.2;
+  }
+
+  .date-bar-status-mobile .filters-status-subtext {
+    font-size: 10px;
+    font-weight: 400;
+    color: #6b7280;
+    line-height: 1.2;
+  }
+
+  .date-bar-status-mobile .filters-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: #ef4444;
+    flex-shrink: 0;
+  }
+
+  .date-bar-status-mobile .filters-status-dot.synced {
+    background-color: #166534;
+  }
+
+  .date-bar-status-mobile .filters-status-dot.unsynced {
+    background-color: #f97316;
+  }
+}
+@media (max-width: 600px) {
+  .date-bar {
+    padding: 6px 12px;
+  }
+
+  .date-bar-left {
+    gap: 8px;
+  }
+
+  .date-bar-today-btn,
+  .date-bar-date-range,
+  .date-bar-view-btn {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+
+  .date-bar-view-btn {
+    min-width: 45px;
+  }
+
+  .date-bar-arrow-btn {
+    width: 13px;
+    height: 13px;
+  }
+
+  .date-bar-navigation {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .date-bar {
+    padding: 6px 10px;
+  }
+
+  .date-bar-left {
+    gap: 4px;
+  }
+
+  .date-bar-today-btn,
+  .date-bar-date-range,
+  .date-bar-view-btn {
+    font-size: 11px;
+    padding: 4px 5.5px;
+  }
+
+  .date-bar-view-btn {
+    min-width: 42px;
+  }
+
+  .date-bar-arrow-btn {
+    width: 12.5px;
+    height: 12.5px;
+  }
+
+  .date-bar-navigation {
+    gap: 5px;
+  }
+
+  .date-bar-status-mobile {
+    font-size: 10.5px;
+    margin-left: 7px;
+    gap: 5px;
+  }
+
+  .date-bar-status-mobile .filters-status-text {
+    font-size: 9px;
+  }
+
+  .date-bar-status-mobile .filters-status-subtext {
+    font-size: 8px;
+  }
+
+  .date-bar-status-mobile .filters-status-dot {
+    width: 5.5px;
+    height: 5.5px;
+  }
+}
+
+@media (max-width: 375px) {
+  .date-bar {
+    padding: 6px 8px;
+  }
+
+  .date-bar-left {
+    gap: 2px;
+  }
+
+  .date-bar-today-btn,
+  .date-bar-date-range,
+  .date-bar-view-btn {
+    font-size: 10px;
+    padding: 4px 5px;
+  }
+
+  .date-bar-view-btn {
+    min-width: 40px;
+  }
+
+  .date-bar-arrow-btn {
+    width: 12px;
+    height: 12px;
+  }
+
+  .date-bar-navigation {
+    gap: 4px;
+  }
+
+  .date-bar-status-mobile {
+    font-size: 10px;
+    margin-left: 6px;
+    gap: 4px;
+  }
+
+  .date-bar-status-mobile .filters-status-text {
+    font-size: 8px;
+  }
+
+  .date-bar-status-mobile .filters-status-subtext {
+    font-size: 7px;
+  }
+
+  .date-bar-status-mobile .filters-status-dot {
+    width: 5px;
+    height: 5px;
+  }
+}
+

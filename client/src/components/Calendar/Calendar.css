@@ -1,0 +1,1105 @@
+/* src/components/Calendar/Calendar.css */
+
+/* The container that holds FullCalendar */
+.app-calendar-container {
+  flex: 1;                       /* take the remaining horizontal space */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wrapper gives a little padding around the calendar */
+.app-calendar-wrapper {
+  flex: 1;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+  padding: 0px 40px 20px 40px;
+  position: relative;
+}
+
+/* Responsive padding for small screens */
+@media (max-width: 900px) {
+  .app-calendar-wrapper {
+    padding: 0 24px 16px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-calendar-wrapper {
+    padding: 0 16px 12px 16px;
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+  }
+
+  .app-calendar-wrapper.swipe-left {
+    animation: slideLeft 0.2s ease-out;
+  }
+
+  .app-calendar-wrapper.swipe-right {
+    animation: slideRight 0.2s ease-out;
+  }
+
+  @keyframes slideLeft {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateX(-2.5%);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideRight {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateX(2.5%);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+/* Floating event details overlay (shown next to clicked event) */
+.event-details-overlay {
+  z-index: 1500;
+}
+
+/* Swipe handle hidden on desktop, shown only on mobile */
+.event-details-swipe-handle,
+.personal-event-swipe-handle {
+  display: none;
+}
+
+/* Personal calendar event popup */
+.personal-event-overlay {
+  z-index: 1500;
+}
+
+.personal-event-card {
+  position: relative;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  min-width: 280px;
+  max-width: 320px;
+  /* Base fallback using classic viewport units */
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Wrapper so the close X can sit outside the card corner (same as event-details) */
+.personal-event-card-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+@supports (height: 100dvh) {
+  .personal-event-card {
+    /* Use dynamic viewport height on browsers that support it (e.g., iOS Safari) */
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+.personal-event-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px;
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px 12px 0 0;
+}
+
+.personal-event-title {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0a1610;
+  flex: 1;
+  line-height: 1.2;
+}
+
+.personal-event-separator {
+  height: 0.5px;
+  background: #b8d4a0;
+  margin: 0;
+}
+
+.personal-event-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #d4e9c4;
+  border-radius: 0 0 12px 12px;
+}
+
+.personal-event-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.personal-event-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #4b5563;
+}
+
+.personal-event-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.personal-event-calendar-name {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.personal-event-calendar-name strong {
+  font-weight: 600;
+  color: #0a1610;
+}
+
+.personal-event-instruction {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* Make FullCalendar fill the whole wrapper */
+.fc {
+  height: 100% !important;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Remove default FullCalendar borders and shadows */
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: #e5e7eb;
+}
+
+/* Day header styling – reference: day name light gray, date bold; today date in red */
+.fc-col-header-cell {
+  padding: 10px 0 !important;
+  background: #f9fafb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.fc-col-header-cell-cushion {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #9ca3af;
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.fc-day-header-content-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fc-day-header-weekday {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9ca3af;
+  letter-spacing: 0.02em;
+}
+
+.fc-day-header-date {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0a1610;
+}
+
+.fc-day-header-date-today {
+  color: #dc2626 !important;
+}
+
+/* Hide "all-day" text label but keep the row */
+.fc-timegrid-all-day .fc-col-header-cell-cushion,
+.fc-timegrid-all-day .fc-timegrid-axis-frame,
+.fc-timegrid-axis-cushion {
+  display: none !important;
+}
+
+/* Make all-day events row tight - fit to content, expand if multiple events */
+.fc-timegrid-all-day {
+  min-height: 0 !important;
+  height: auto !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+
+.fc-timegrid-all-day .fc-timegrid-col {
+  min-height: 0 !important;
+  height: auto !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.fc-timegrid-all-day .fc-timegrid-col-frame {
+  min-height: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.fc-timegrid-all-day .fc-timegrid-col-events {
+  margin: 0 !important;
+  padding: 0 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.fc-timegrid-all-day .fc-event {
+  margin: 2px 2px !important;
+  padding: 4px 6px !important;
+  margin-bottom: 2px !important;
+}
+
+.fc-timegrid-all-day .fc-timegrid-col-events .fc-event:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Remove spacing between all-day row and time grid */
+.fc-timegrid-all-day + .fc-timegrid-body {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.fc-timegrid-all-day-container {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Make the table row containing all-day events have no bottom spacing */
+.fc-timegrid-all-day tr {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.fc-timegrid-all-day tr td {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  vertical-align: bottom !important;
+}
+
+/* Ensure the border appears right under the events */
+.fc-timegrid-body {
+  border-top: 1px solid #e5e7eb !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Date number is rendered by dayHeaderContent; hide any duplicate from cushion::after */
+.fc-timegrid-col-header .fc-col-header-cell-cushion::after {
+  content: none;
+}
+
+/* Highlight current day column – subtle background like reference */
+.fc-day-today {
+  background-color: #fff5f5 !important;
+}
+
+.fc-col-header-cell.fc-day-today {
+  background: #fff5f5 !important;
+}
+
+/* Time axis styling – reference: clean labels like "8 AM", "9 AM" */
+.fc-timegrid-slot-label {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #6b7280;
+  padding: 0 10px;
+  vertical-align: top !important;
+  position: relative;
+}
+
+.fc-timegrid-slot-label-frame {
+  text-align: right;
+  padding: 0 !important;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.fc-timegrid-slot-label-cushion {
+  transform: translateY(-50%);
+  background: white;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* Hide the first time label (12:00am/midnight) since it hangs off the top */
+.fc-timegrid-slots tbody tr:first-child .fc-timegrid-slot-label-cushion {
+  visibility: hidden;
+}
+
+/* Time grid column styling – light gray grid lines */
+.fc-timegrid-col {
+  border-right: 1px solid #e5e7eb;
+}
+
+.fc-timegrid-col.fc-day-today {
+  background-color: #fff5f5;
+}
+
+/* Event styling – reference: rounded blocks, clean padding */
+.fc-event {
+  border-radius: 6px;
+  border: none;
+  padding: 5px 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  opacity: 0.95;
+}
+
+.fc-event:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+
+/* Single stacking rule: personal events are always below everything else */
+.fc-event-other {
+  position: relative;
+  z-index: 1 !important;
+}
+
+.fc-event-listserv,
+.fc-event-listserv-published,
+.fc-event-nudge-pending,
+.fc-event-nudge-accepted {
+  position: relative;
+  z-index: 2 !important;
+}
+
+.fc-event-title {
+  font-weight: 400;
+}
+
+/* Non-listserv events - 70% opacity, light green border */
+.fc-event-other {
+  background-color: #ffffff !important;
+  border: 1px solid #d4e9c4 !important;
+  color: #0a1610 !important;
+  padding: 6px;
+  overflow: hidden;
+  opacity: 0.95; /* keep or change? */
+}
+
+.fc-event-other:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.fc-event-other .fc-event-title {
+  color: #0a1610 !important;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc-event-nudge-accepted {
+  background-color: #c4b5fd !important;
+  color: #0a1610 !important;
+  border: none !important;
+}
+
+.fc-event-nudge-pending {
+  border: 1px dashed #6d28d9 !important;
+}
+
+/* Remove default event time display - we use custom eventContent */
+.fc-event-time {
+  display: none;
+}
+
+/* Listserv events - colored based on organization category */
+.fc-event-listserv {
+  white-space: nowrap;
+  overflow: hidden;
+  background-color: #d4e9c4; /* Default green, can be overridden by JS */
+  color: #0a1610;
+}
+
+/* Published ListServ events (either created via + button or via "Publish to Google Calendar") */
+.fc-event-listserv-published {
+  background-color: #166534 !important;
+  color: #ffffff !important;
+}
+
+.fc-event-listserv-published .fc-event-title-line,
+.fc-event-listserv-published .fc-event-time-line {
+  color: #ffffff !important;
+}
+
+.fc-event-listserv:hover {
+  box-shadow: 0 4px 12px rgba(212, 233, 196, 0.5);
+  filter: brightness(1.05);
+}
+
+.fc-event-listserv .fc-event-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Music category events - blue */
+.fc-event-music {
+  background-color: #93b3ea !important;
+  border-color: #93b3ea !important;
+}
+
+/* Sports category events - orange/red */
+.fc-event-sports {
+  background-color: #eaa993 !important;
+  border-color: #eaa993 !important;
+}
+
+/* Day grid cell styling */
+.fc-daygrid-day {
+  border-right: 1px solid #e5e7eb;
+}
+
+.fc-daygrid-day-frame {
+  min-height: 100px;
+}
+
+.fc-timegrid-slot-minor {
+  border-top: 0;
+}
+
+/* Current time indicator line */
+.fc-timegrid-now-indicator-line {
+  border-color: #ef4444 !important;
+  border-width: 1px !important;
+}
+
+.fc-timegrid-now-indicator-arrow {
+  display: none !important;
+}
+
+/* Now indicator dot/circle on the left */
+.fc-timegrid-now-indicator-container {
+  overflow: visible !important;
+}
+
+.fc-timegrid-now-indicator-line::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  background-color: #ef4444;
+  border-radius: 50%;
+}
+
+/* Hour lines – light gray like reference */
+.fc-timegrid-slot-lane {
+  border-top: 1px solid #e5e7eb !important;
+}
+
+.fc-timegrid-slot-lane.fc-timegrid-slot-minor {
+  border-top: 1px solid #f3f4f6 !important;
+}
+
+.fc-scrollgrid-section {
+  min-height: 0;
+}
+
+/* Scrollbar styling */
+.fc-scroller {
+  overflow-y: auto;
+}
+
+.fc-scroller::-webkit-scrollbar {
+  width: 8px;
+}
+
+.fc-scroller::-webkit-scrollbar-track {
+  background: #f3f4f6;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.fc-scrollgrid {
+  border-bottom-left-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* Remove FullCalendar default header */
+.fc-header-toolbar {
+  display: none !important;
+}
+
+/* Time grid axis */
+.fc-timegrid-axis {
+  border-right: 1px solid #e5e7eb;
+  background: white;
+}
+
+/* Week view specific styling */
+.fc-timeGridWeek-view .fc-daygrid-day-frame {
+  min-height: 0;
+}
+
+/* Day view specific styling */
+.fc-timeGridDay-view .fc-daygrid-day-frame {
+  min-height: 0;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .app-calendar-wrapper {
+    padding: 0px 8px 16px 8px;
+  }
+
+  /* Mobile event popup - backdrop full screen, card as bottom sheet (not full screen) */
+  .event-details-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1500;
+    animation: eventDetailsOverlayFadeIn 0.25s ease-out forwards;
+    padding-top: 16px;
+  }
+
+  .event-details-overlay .event-details-popup-wrapper {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 32px);
+    padding: 0 16px 0 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .event-details-overlay .event-details-card {
+    max-height: calc(100vh - 32px);
+    transform-origin: center bottom;
+    animation: eventDetailsCardSlideUp 0.25s ease-out forwards;
+    border-radius: 12px 12px 0 0;
+  }
+
+  /* Prefer dynamic viewport height on iOS Safari */
+  @supports (height: 100dvh) {
+    .event-details-overlay {
+      padding-top: env(safe-area-inset-top, 16px);
+    }
+
+    .event-details-overlay .event-details-popup-wrapper {
+      max-height: calc(100dvh - 32px);
+    }
+
+    .event-details-overlay .event-details-card {
+      max-height: calc(100dvh - 32px);
+    }
+  }
+
+  /* Closing animation for event details overlay */
+  .event-details-overlay.closing {
+    animation: eventDetailsOverlayFadeOut 0.25s ease-out forwards;
+  }
+
+  .event-details-overlay.closing .event-details-card {
+    animation: eventDetailsCardSlideDown 0.25s ease-out forwards;
+  }
+
+  .personal-event-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1500;
+    animation: eventDetailsOverlayFadeIn 0.25s ease-out forwards;
+  }
+
+  .personal-event-overlay .personal-event-popup-wrapper {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 32px);
+    padding: 0 16px 0 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .personal-event-overlay .personal-event-card {
+    max-height: calc(100vh - 32px);
+    max-width: 100%;
+    width: 100%;
+    transform-origin: center bottom;
+    animation: eventDetailsCardSlideUp 0.25s ease-out forwards;
+    border-radius: 12px 12px 0 0;
+  }
+
+  /* Prefer dynamic viewport height on iOS Safari */
+  @supports (height: 100dvh) {
+    .personal-event-overlay {
+      padding-top: env(safe-area-inset-top, 16px);
+    }
+
+    .personal-event-overlay .personal-event-popup-wrapper {
+      max-height: calc(100dvh - 32px);
+    }
+
+    .personal-event-overlay .personal-event-card {
+      max-height: calc(100dvh - 32px);
+    }
+  }
+
+  /* Closing animation for personal event overlay */
+  .personal-event-overlay.closing {
+    animation: eventDetailsOverlayFadeOut 0.25s ease-out forwards;
+  }
+
+  .personal-event-overlay.closing .personal-event-card {
+    animation: eventDetailsCardSlideDown 0.25s ease-out forwards;
+  }
+
+  @keyframes eventDetailsOverlayFadeIn {
+    from {
+      background: rgba(0, 0, 0, 0);
+    }
+    to {
+      background: rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  @keyframes eventDetailsOverlayFadeOut {
+    from {
+      background: rgba(0, 0, 0, 0.5);
+    }
+    to {
+      background: rgba(0, 0, 0, 0);
+    }
+  }
+
+  @keyframes eventDetailsCardSlideUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes eventDetailsCardSlideDown {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  /* Swipe handle at top of mobile popup - visual affordance for swipe down */
+  .event-details-swipe-handle,
+  .personal-event-swipe-handle {
+    display: flex;
+    flex-shrink: 0;
+    padding: 8px 0 4px 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .event-details-swipe-handle::before,
+  .personal-event-swipe-handle::before {
+    content: "";
+    width: 36px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 2px;
+  }
+
+  /* Adjust calendar font sizes for mobile */
+  .fc-event-title {
+    font-size: 11px;
+  }
+
+  .fc-timegrid-slot {
+    font-size: 11px;
+  }
+
+  .fc-col-header-cell {
+    font-size: 12px;
+    padding: 6px 0 !important;
+  }
+
+  .fc-col-header-cell-cushion {
+    padding: 2px 0;
+    gap: 2px;
+  }
+
+  .fc-day-header-weekday {
+    font-size: 11px;
+  }
+
+  .fc-day-header-date {
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-calendar-wrapper {
+    padding: 0px 8px 8px 8px;
+  }
+
+  .fc-event-title {
+    font-size: 10.5px;
+  }
+
+  .fc-timegrid-slot {
+    font-size: 10.5px;
+  }
+
+  .fc-col-header-cell {
+    font-size: 11.5px;
+    padding: 4.5px 0 !important;
+  }
+
+  .fc-col-header-cell-cushion {
+    font-size: 10.5px;
+    padding: 1.5px 0;
+    gap: 1.5px;
+  }
+
+  .fc-day-header-weekday {
+    font-size: 10px;
+  }
+
+  .fc-day-header-date {
+    font-size: 12px !important;
+  }
+
+  .fc-timegrid-slot-label {
+    font-size: 10.5px;
+    padding: 0 7px;
+  }
+
+  .fc-timegrid-slot-label-cushion {
+    padding: 0 4px;
+  }
+
+  /* Mobile event styling - title only, reduced size, minimal padding, aggressive word breaking */
+  .fc-event {
+    padding: 2px 3.5px !important;
+    margin: 1px 0px 2px 0px !important;
+    font-size: 8.5px !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+  }
+
+  .fc-event-main,
+  .fc-event-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide time range div (second child div) */
+  .fc-event-main > div > div:nth-child(2),
+  .fc-event-body > div > div:nth-child(2),
+  .fc-event > div > div:nth-child(2) {
+    display: none !important;
+  }
+
+  /* Target the title div directly */
+  .fc-event-main > div > div:first-child,
+  .fc-event-body > div > div:first-child,
+  .fc-event > div > div:first-child {
+    font-size: 8px !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    word-wrap: break-word !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    hyphens: auto !important;
+    padding: 0.4px !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ensure event containers allow wrapping */
+  .fc-event > div,
+  .fc-event-main > div,
+  .fc-event-body > div {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ListServ events */
+  .fc-event-listserv {
+    padding: 2px 3.5px !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+  }
+
+  .fc-event-listserv .fc-event-title {
+    font-size: 8.5px !important;
+    font-weight: 400 !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Other events */
+  .fc-event-other {
+    padding: 2px 3.5px !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+  }
+
+  .fc-event-other .fc-event-title {
+    font-size: 8.5px !important;
+    font-weight: 400 !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* HIDING ALL DAY EVENTS ON MOBILE */
+  .fc-daygrid-day {
+    display: none !important;    
+  }
+  /* Make red time indicator bar thinner on mobile */
+  .fc-timegrid-now-indicator-line {
+    border-width: 0.8px !important;
+  }
+}
+
+@media (max-width: 375px) {
+  .app-calendar-wrapper {
+    padding: 0px 6px 6px 6px;
+  }
+
+  .fc-event-title {
+    font-size: 10px;
+  }
+
+  .fc-timegrid-slot {
+    font-size: 10px; /* The actual grid hour rectangles */
+  }
+
+  .fc-col-header-cell {
+    font-size: 11px;
+    padding: 3px 0 !important; /* Height above "Sun, Mon, Tue, Wed, Thu, Fri, Sat" */
+  }
+
+  .fc-col-header-cell-cushion {
+    font-size: 10px;
+    padding: 1px 0;
+    gap: 1px;
+  }
+
+  .fc-day-header-weekday {
+    font-size: 9px;
+  }
+
+  .fc-day-header-date {
+    font-size: 11px !important;
+  }
+
+  .fc-timegrid-slot-label {
+    font-size: 10px;
+    padding: 0 6px;
+  }
+
+  .fc-timegrid-slot-label-cushion {
+    padding: 0 3px;
+  }
+
+  /* Mobile event styling - title only, reduced size, minimal padding, aggressive word breaking */
+  .fc-event {
+    padding: 2px 3px !important;
+    margin: 1px 0px 2px 0px !important;
+    font-size: 8px !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+  }
+
+  .fc-event-main,
+  .fc-event-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide time range div (second child div) */
+  .fc-event-main > div > div:nth-child(2),
+  .fc-event-body > div > div:nth-child(2),
+  .fc-event > div > div:nth-child(2) {
+    display: none !important;
+  }
+
+  /* Target the title div directly */
+  .fc-event-main > div > div:first-child,
+  .fc-event-body > div > div:first-child,
+  .fc-event > div > div:first-child {
+    font-size: 8px !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    word-wrap: break-word !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    hyphens: auto !important;
+    padding: 0.3px !important;
+    margin: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ensure event containers allow wrapping */
+  .fc-event > div,
+  .fc-event-main > div,
+  .fc-event-body > div {
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ListServ events */
+  .fc-event-listserv {
+    padding: 2px 3px !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+  }
+
+  .fc-event-listserv .fc-event-title {
+    font-size: 8px !important;
+    font-weight: 400 !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Other events */
+  .fc-event-other {
+    padding: 2px 3px !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+  }
+
+  .fc-event-other .fc-event-title {
+    font-size: 8px !important;
+    font-weight: 400 !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* HIDING ALL DAY EVENTS ON MOBILE */
+  .fc-daygrid-day {
+    display: none !important;
+  }
+
+  /* Make red time indicator bar thinner on mobile */
+  .fc-timegrid-now-indicator-line {
+    border-width: 0.5px !important;
+  }
+}

@@ -1,0 +1,781 @@
+/* src/components/EventDetails/EventDetails.css */
+
+/* Wrapper around the card so the close button can sit outside the corner */
+.event-details-card-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Card that appears when an event is selected */
+.event-details-card {
+  position: relative;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  min-width: 260px;
+  max-width: 320px;
+  max-height: 520px; /* keep card within viewport; content scrolls if taller */
+  overflow: visible;
+}
+
+/* Header with colored background */
+.event-details-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px;
+  position: relative;
+}
+
+.event-details-title {
+  margin: 0;
+  margin-right: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #0a1610;
+  flex: 1;
+  line-height: 1.2;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.event-details-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.event-my-calendar-toggle-button {
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.event-my-calendar-toggle-button.is-add {
+  background: #166534; /* deep green – same as published events */
+}
+
+.event-my-calendar-toggle-button.is-remove {
+  background: #ef4444;
+}
+
+.event-my-calendar-toggle-button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.event-my-calendar-toggle-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Close (×) button – small pill just outside the top‑right corner of the card */
+.close-panel-button {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1.2;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+  background-clip: padding-box;
+  z-index: 1600;
+}
+
+.close-panel-button:hover {
+  background: #f3f4f6;
+}
+
+/* Separator line */
+.event-details-separator {
+  height: 0.5px;
+  background: #d4d2d2;
+  margin: 0;
+}
+
+.event-details-inviters {
+  padding: 10px 17px;
+  border-bottom: 0.5px solid #d4d2d2;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  color: #1f2937;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.event-details-inviters-label {
+  font-weight: 600;
+}
+
+.event-details-inviters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.event-details-inviter-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.event-details-inviter-email {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.event-details-inline-invite-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.event-inline-invite-button {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.event-inline-invite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.event-inline-invite-button-decline {
+  color: #dc2626;
+  border-color: #fca5a5;
+  background: #fff1f2;
+}
+
+.event-inline-invite-button-accept {
+  color: #15803d;
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+/* Event details content */
+.event-details-content {
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  overflow-y: auto;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Individual details rows */
+.event-details-row {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+}
+
+.event-details-row .event-details-text,
+.event-details-row span.event-details-text {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.event-details-tags-row {
+  align-items: flex-start;
+}
+
+.event-details-icon {
+  flex-shrink: 0;
+}
+
+.event-details-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #0a1610;
+  line-height: 1.33;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.event-details-time-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Status badge */
+.event-status {
+  margin-top: 12px;
+}
+.event-status-draft {
+  color: #d97706;               /* amber‑600 */
+}
+.event-status-published {
+  color: #059669;               /* emerald‑600 */
+}
+
+/* Action buttons */
+.event-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+.button {
+  flex: 1;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.button-primary {
+  background: #3b82f6;          /* blue‑500 */
+  color: #fff;
+}
+.button-primary:hover {
+  background: #2563eb;
+}
+.button-danger {
+  background: #ef4444;          /* red‑500 */
+  color: #fff;
+}
+.button-danger:hover {
+  background: #dc2626;
+}
+.button-secondary {
+  background: #e5e7eb;          /* gray‑200 */
+  color: #111827;
+}
+.button-secondary:hover {
+  background: #d1d5db;
+}
+
+.event-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.event-tag {
+  padding: 5px 7px;
+  border-radius: 16px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #0a1610;
+  border: 1px solid;
+  line-height: 1.33;
+}
+
+.event-details-poster {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-poster-image {
+  width: 100%;
+  max-height: none;
+  object-fit: contain;
+  height: auto;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.event-poster-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: #0056b3;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 300;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.event-poster-link:hover {
+  text-decoration: underline;
+}
+
+/* Event actions (delete button) */
+.event-details-actions {
+  padding: 15px 17px;
+  border-top: 0.5px solid #d4d2d2;
+  margin-top: auto;
+}
+
+.event-details-actions-split {
+  display: flex;
+  gap: 8px;
+}
+
+.event-action-button {
+  width: 100%;
+  padding: 10px;
+  background-color: #d4e9c4;
+  border: 1px solid #d4e9c4;
+  border-radius: 8px;
+  color: #0a1610;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.event-action-button:hover {
+  opacity: 0.9;
+}
+
+.event-action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.event-share-icon-btn,
+.event-hide-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background-color: #fff;
+  border: 1px solid #cfd7e6;
+  border-radius: 8px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.event-share-icon-btn:hover,
+.event-hide-icon-btn:hover {
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+.event-action-button-secondary {
+  background-color: #fff;
+  border-color: #cfd7e6;
+}
+
+.event-nudge-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nudge-confirm-message {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.5;
+  padding: 8px 0;
+}
+
+.event-nudge-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid #cfd7e6;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+}
+
+.event-nudge-chips-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid #cfd7e6;
+  border-radius: 8px;
+  cursor: text;
+  min-height: 38px;
+  box-sizing: border-box;
+}
+
+.event-nudge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background-color: #d4e9c4;
+  border-radius: 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0a1610;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
+.event-nudge-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-nudge-chip-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: #555;
+  flex-shrink: 0;
+}
+
+.event-nudge-chip-remove:hover {
+  color: #0a1610;
+}
+
+.event-nudge-chip-input {
+  flex: 1;
+  min-width: 80px;
+  border: none;
+  outline: none;
+  padding: 4px 2px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  background: transparent;
+}
+
+.event-nudge-autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+.event-nudge-suggestions {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0 0 4px 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #cfd7e6;
+  border-radius: 8px;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.event-nudge-suggestion-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  gap: 4px;
+}
+
+.event-nudge-suggestion-item:hover,
+.event-nudge-suggestion-item.active {
+  background-color: #f0f7eb;
+}
+
+.event-nudge-suggestion-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.event-nudge-suggestion-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.suggestion-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0a1610;
+  line-height: 1.3;
+  width: 100%;
+}
+
+.suggestion-email {
+  font-size: 11px;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.event-nudge-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Nudge success message */
+.nudge-success-message {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background-color: #f0f9e8;
+  border: 1px solid #d4e9c4;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #2d5016;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nudge-success-message.nudge-error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.nudge-success-message.nudge-partial {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.nudge-success-message strong {
+  font-weight: 600;
+}
+
+.nudge-recipient-names {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  display: inline;
+}
+
+.nudge-message-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.nudge-error-title {
+  font-weight: 500;
+}
+
+.nudge-error-details {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.nudge-error-item {
+  padding: 2px 0;
+  word-break: break-word;
+}
+
+.nudge-success-dismiss {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.nudge-success-dismiss:hover {
+  opacity: 1;
+}
+
+/* Previously nudged indicator in suggestions */
+.event-nudge-suggestion-item .previously-nudged-badge {
+  font-size: 10px;
+  background-color: #e8f5e0;
+  color: #3a6b1e;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.event-delete-button {
+  width: 100%;
+  padding: 10px;
+  background-color: transparent;
+  border: 1px solid #d4e9c4;
+  border-radius: 8px;
+  color: #0a1610;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.event-delete-button:hover {
+  background-color: #f5f9f0;
+}
+
+.event-details-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-details-confirm-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  padding: 16px 18px 14px 18px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 16px;
+  font-family: "Poppins", sans-serif;
+}
+
+.event-details-confirm-content h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0a1610;
+}
+
+.event-details-confirm-caption {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #4b5563;
+  line-height: 1.4;
+}
+
+.event-details-confirm-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.event-details-confirm-secondary,
+.event-details-confirm-primary {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.event-details-confirm-secondary {
+  background: #ffffff;
+  border-color: #e5e7eb;
+  color: #111827;
+}
+
+.event-details-confirm-secondary:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.event-details-confirm-primary {
+  background: #d4e9c4;
+  color: #0a1610;
+  border-color: #c3dbb2;
+}
+
+.event-details-confirm-primary:hover:not(:disabled) {
+  background: #c3dbb2;
+}
+
+.event-details-confirm-secondary:disabled,
+.event-details-confirm-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Mobile Responsive Styles - card stays as compact popup, not full screen */
+@media (max-width: 768px) {
+  .event-details-card {
+    max-width: 100%;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .event-details-content {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .event-poster-image {
+    max-height: none;
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Share copied feedback toast */
+.share-copied-message {
+  padding: 8px 12px;
+  background-color: #f0f9e8;
+  border: 1px solid #d4e9c4;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  color: #2d5016;
+  text-align: center;
+  margin-bottom: 8px;
+  animation: share-fade-in 0.15s ease-out;
+}
+
+@keyframes share-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

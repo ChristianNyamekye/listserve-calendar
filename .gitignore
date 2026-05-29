@@ -1,0 +1,27 @@
+
+# Dependencies
+node_modules/
+
+# Vite build cache
+.vite/
+
+# Production build folder
+dist/
+
+# Environment variables
+.env
+.env.*
+
+# Mac system files
+.DS_Store
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# Email export files
+scraped_emails_export.json
+
+# MCP server config (contains tokens)
+.mcp.json
